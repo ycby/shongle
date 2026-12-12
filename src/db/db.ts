@@ -29,6 +29,11 @@ const dbPool = Object.freeze({
 	})
 });
 
+const closePool = async () => {
+
+	await dbPool.pool.end();
+}
+
 const executeQuery = async <T>(queryObject: QueryOptions, placeholders: any = undefined, postProcessor?: (element: any) => T): Promise<T[]> => {
 
 	let conn;
@@ -149,6 +154,7 @@ const executeOrchestration = async (orchestrationItems: Orchestration[]): Promis
 }
 
 export {
+	closePool,
 	executeQuery,
 	executeBatch,
 	executeOrchestration,
