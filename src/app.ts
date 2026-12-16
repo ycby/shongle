@@ -27,16 +27,19 @@ const errorHandler = (err: Error, _req: Request, res: Response, _next: NextFunct
     console.error(err.message);
 
     let response;
+    let httpStatus = 500;
+
     if (err instanceof ShongleError) {
 
         response = ResponseStandardiser.generateErrorResponse(-100, err.message, err.supportingData);
+        httpStatus = err.httpStatus;
     } else {
 
         response = ResponseStandardiser.generateErrorResponse(-1, "Unknown Error");
     }
 
     console.error(err.stack);
-    res.status(500).json(response);
+    res.status(httpStatus).json(response);
 }
 
 const createApp = () => {

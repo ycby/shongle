@@ -21,9 +21,6 @@
     "noUncheckedSideEffectImports": true,
     "typeRoots": ["./typings", "./node_modules/@types"],
   },
-  "ts-node": {
-    "esm": true
-  },
   "exclude": [
     "node_modules",
     "dist",

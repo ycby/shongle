@@ -1,4 +1,4 @@
-import {afterEach, describe, expect, jest, test} from "@jest/globals";
+import {afterEach, beforeAll, describe, expect, test, vi} from "vitest";
 import {
     ShortDataBody,
     ShortDataGetParam,
@@ -11,8 +11,8 @@ import {PaginationParams} from "#root/src/types.js";
 
 let ShortDataService: any;
 let db: any;
-let executeQueryMock: jest.MockedFunction<any>;
-let executeBatchMock: jest.MockedFunction<any>;
+let executeQueryMock: any;
+let executeBatchMock: any;
 
 const testBody: ShortDataBody = {
     id: '1',
@@ -30,9 +30,9 @@ const testBody: ShortDataBody = {
 describe('Short Data Service Tests', () => {
 
     beforeAll(async () => {
-        jest.unstable_mockModule('#root/src/db/db.ts', () => ({
-            executeQuery: jest.fn(),
-            executeBatch: jest.fn(),
+        vi.doMock('#root/src/db/db.ts', () => ({
+            executeQuery: vi.fn(),
+            executeBatch: vi.fn(),
         }));
 
         ShortDataService = await import("#root/src/services/ShortDataService.ts");
@@ -43,7 +43,7 @@ describe('Short Data Service Tests', () => {
     });
 
     afterEach(() => {
-        jest.resetAllMocks();
+        vi.resetAllMocks();
     });
 
     describe('GET by query', () => {

@@ -1,8 +1,8 @@
-import {afterEach, jest} from "@jest/globals";
+import {afterEach, beforeAll, describe, expect, it, vi} from "vitest";
 import ExcelJS from "exceljs3";
 
 let db: any;
-let executeQueryMock: jest.MockedFunction<any>;
+let executeQueryMock: any;
 let StocksLatestRetrieverHelper: any;
 let worksheet: ExcelJS.Worksheet;
 
@@ -10,13 +10,13 @@ describe('StocksLatestRetriever Tests', () => {
 
     beforeAll(async () => {
 
-        jest.unstable_mockModule('#root/src/db/db.ts', () => ({
-            executeQuery: jest.fn(),
-            executeBatch: jest.fn(),
+        vi.doMock('#root/src/db/db.ts', () => ({
+            executeQuery: vi.fn(),
+            executeBatch: vi.fn(),
         }));
 
-        // jest.unstable_mockModule('#root/src/helpers/StocksLatestRetriever/StocksLatestRetrieverHelper.ts', () => ({
-        //     getStockDataAsWorksheet: jest.fn(),
+        // vi.doMock('#root/src/helpers/StocksLatestRetriever/StocksLatestRetrieverHelper.ts', () => ({
+        //     getStockDataAsWorksheet: vi.fn(),
         // }));
 
         StocksLatestRetrieverHelper = await import("#root/src/helpers/StocksLatestRetriever/StocksLatestRetrieverHelper.ts");
@@ -38,7 +38,7 @@ describe('StocksLatestRetriever Tests', () => {
     });
 
     afterEach(() => {
-        jest.resetAllMocks();
+        vi.resetAllMocks();
     });
 
     it('Should getNewStockMap given a worksheet', async () => {

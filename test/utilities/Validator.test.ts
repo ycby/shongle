@@ -1,4 +1,4 @@
-import {describe, expect, test} from "@jest/globals";
+import {describe, expect, test} from "vitest";
 import {ValidationRule, validate, ValidatorResult} from "#root/src/utilities/Validator.ts";
 
 describe('Validator tests', () => {

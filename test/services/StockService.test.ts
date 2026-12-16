@@ -1,11 +1,11 @@
-import {afterEach, describe, expect, jest, test} from "@jest/globals";
+import {afterEach, beforeAll, describe, expect, test, vi} from "vitest";
 import {StocksDataBody, StocksDataGetParam, StocksTrackParam} from "#root/src/services/StockService.ts";
 import {DuplicateFoundError, InvalidRequestError} from "#root/src/errors/Errors.ts";
 
 let StockService: any;
 let db: any;
-let executeQueryMock: jest.MockedFunction<any>;
-let executeBatchMock: jest.MockedFunction<any>;
+let executeQueryMock: any;
+let executeBatchMock: any;
 
 const testStockDataBody = {
     ticker_no: '00002',
@@ -22,10 +22,10 @@ const testStockDataBody = {
 describe('Stock Service Tests', () => {
 
     beforeAll(async () => {
-        jest.unstable_mockModule('#root/src/db/db.ts', () => ({
-            executeQuery: jest.fn(),
-            executeBatch: jest.fn(),
-            executeOrchestration: jest.fn(),
+        vi.doMock('#root/src/db/db.ts', () => ({
+            executeQuery: vi.fn(),
+            executeBatch: vi.fn(),
+            executeOrchestration: vi.fn(),
             DBCallType: {
                 QUERY: 'query',
                 BATCH: 'batch',
@@ -40,7 +40,7 @@ describe('Stock Service Tests', () => {
     });
 
     afterEach(() => {
-        jest.resetAllMocks();
+        vi.resetAllMocks();
     });
 
     describe('GET by Query', () => {

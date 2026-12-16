@@ -1,18 +1,18 @@
-import {describe, it, expect, jest, afterEach} from "@jest/globals";
+import {afterEach, beforeAll, describe, expect, it, vi} from "vitest";
 import ShortData from "#root/src/models/ShortData.js";
 import {CurrencyCache} from "#root/src/utilities/DataCache.js";
 import {Currency} from "#root/src/types.js";
 
 let db: any;
-let executeQueryMock: jest.MockedFunction<any>;
+let executeQueryMock: any;
 let ShortDataRetrieverHelper: any;
 
 describe('StocksLatestRetriever Tests', () => {
 
     beforeAll(async () => {
 
-        jest.unstable_mockModule('#root/src/db/db.ts', () => ({
-            executeQuery: jest.fn()
+        vi.doMock('#root/src/db/db.ts', () => ({
+            executeQuery: vi.fn()
         }));
 
         ShortDataRetrieverHelper = await import("#root/src/helpers/ShortDataRetriever/ShortDataRetrieverHelper.ts");
@@ -36,7 +36,7 @@ describe('StocksLatestRetriever Tests', () => {
     });
 
     afterEach(() => {
-        jest.resetAllMocks();
+        vi.resetAllMocks();
     });
 
     describe('shortDataRetrieverComplete', () => {

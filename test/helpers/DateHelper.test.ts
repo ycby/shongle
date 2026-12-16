@@ -1,4 +1,4 @@
-import {describe, expect, test} from "@jest/globals";
+import {describe, expect, test} from "vitest";
 import {dateToStringConverter, stringToDateConverter} from "#root/src/helpers/DateHelper.ts";
 
 describe('Date Helper tests', () => {

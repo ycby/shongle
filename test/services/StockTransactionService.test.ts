@@ -1,12 +1,12 @@
-import {afterEach, describe, expect, jest, test} from "@jest/globals";
+import {afterEach, beforeAll, describe, expect, test, vi} from "vitest";
 import {TransactionDataGetParams, TransactionDataBody} from "#root/src/services/StockTransactionService.ts";
 import {InvalidRequestError, RecordNotFoundError} from "#root/src/errors/Errors.ts";
 import Money from "money-type";
 
 let StockTransactionService: any;
 let db: any;
-let executeQueryMock: jest.MockedFunction<any>;
-let executeBatchMock: jest.MockedFunction<any>;
+let executeQueryMock: any;
+let executeBatchMock: any;
 
 const testStockTransactionDataBody = {
     id: '1',
@@ -30,9 +30,9 @@ const testStockTransactionDataBody = {
 describe('Stock Transaction Service Tests', () => {
 
     beforeAll(async () => {
-        jest.unstable_mockModule('#root/src/db/db.ts', () => ({
-            executeQuery: jest.fn(),
-            executeBatch: jest.fn(),
+        vi.doMock('#root/src/db/db.ts', () => ({
+            executeQuery: vi.fn(),
+            executeBatch: vi.fn(),
         }));
 
         StockTransactionService = await import("#root/src/services/StockTransactionService.ts");
@@ -43,7 +43,7 @@ describe('Stock Transaction Service Tests', () => {
     });
 
     afterEach(() => {
-        jest.resetAllMocks();
+        vi.resetAllMocks();
     });
 
     describe('GET by Query', () => {

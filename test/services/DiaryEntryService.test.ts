@@ -1,12 +1,12 @@
-import {afterEach, describe, expect, jest, test} from "@jest/globals";
+import {afterEach, beforeAll, describe, expect, test, vi} from "vitest";
 import {InvalidRequestError, RecordNotFoundError} from "#root/src/errors/Errors.js";
 import {DiaryEntryDataBody, DiaryEntryDataGetParams} from "#root/src/services/DiaryEntryService.js";
 import DiaryEntry from "#root/src/models/DiaryEntry.js";
 
 let DiaryEntryService: any;
 let db: any;
-let executeQueryMock: jest.MockedFunction<any>;
-let executeBatchMock: jest.MockedFunction<any>;
+let executeQueryMock: any;
+let executeBatchMock: any;
 
 const testBody: DiaryEntryDataBody = {
     id: '1',
@@ -19,9 +19,9 @@ const testBody: DiaryEntryDataBody = {
 describe('Diary Entry Service Tests', () => {
 
     beforeAll(async () => {
-        jest.unstable_mockModule('#root/src/db/db.ts', () => ({
-            executeQuery: jest.fn(),
-            executeBatch: jest.fn(),
+        vi.doMock('#root/src/db/db.ts', () => ({
+            executeQuery: vi.fn(),
+            executeBatch: vi.fn(),
         }));
 
         DiaryEntryService = await import("#root/src/services/DiaryEntryService.ts");
@@ -32,7 +32,7 @@ describe('Diary Entry Service Tests', () => {
     });
 
     afterEach(() => {
-        jest.resetAllMocks();
+        vi.resetAllMocks();
     });
 
     describe('GET by query', () => {
