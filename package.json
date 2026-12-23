@@ -13,7 +13,8 @@
     "coverage": "vitest run --coverage",
     "build": "tsc",
     "start:prod": "node dist/src/index.js",
-    "start:dev": "tsx watch src/index.ts"
+    "start:dev": "tsx watch src/index.ts",
+    "hash-password": "tsx scripts/hash-password.ts"
   },
   "repository": {
     "type": "git",
